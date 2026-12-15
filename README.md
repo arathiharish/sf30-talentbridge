@@ -30,11 +30,11 @@ A 30-day hands-on Salesforce build log documenting configuration, data modeling,
 
 ---
 
-## Repository Structure (Upcoming)
-- `README.md` — Daily progress log and architecture notes
-- `/force-app` — Apex classes, triggers, and Lightning Web Components (Week 4+)
 
-| **Day 2** | Custom Object & Fields (`Job_Opening__c`) | • Created the `Job_Opening__c` custom object with `Job Title` (Text) as Record Name and launched a custom **Job Openings** tab.<br>• Enabled Reports, Activities, and Search.<br>• Added `Client__c` (Lookup to Account), `Status__c` (Picklist: `Open` [default], `On Hold`, `Closed`), and `Min_Experience__c` (`Number(2,1)`).<br>• Created 3 sample roles (Salesforce Developer, QA Engineer, Java Lead), built the **Open Jobs** filtered list view, and verified related lists on **Nimbus Software**. | A Lookup relationship automatically adds a **Job Openings** related list onto the parent **Account** record, giving recruiters a single view of every active and closed role per client. |
+
+- | Day | Focus Area | What I Built & Configured | Key Learning / Takeaway |
+| :--- | :--- | :--- | :--- |
+| **Day 2** | Custom Object & Fields (`Job_Opening__c`) | • Created the `Job_Opening__c` custom object with `Job Title` (Text) as Record Name and launched a custom **Job Openings** tab.• Enabled Reports, Activities, and Search.• Added `Client__c` (Lookup to Account), `Status__c` (Picklist: `Open` [default], `On Hold`, `Closed`), and `Min_Experience__c` (`Number(2,1)`).<br>• Created 3 sample roles (Salesforce Developer, QA Engineer, Java Lead), built the **Open Jobs** filtered list view, and verified related lists on **Nimbus Software**. | A Lookup relationship automatically adds a **Job Openings** related list onto the parent **Account** record, giving recruiters a single view of every active and closed role per client. |
 
 ### Day 2: Field Label vs. API Name
 - **Field Label:** The display text shown to end users on record pages, list views, and reports (can be renamed anytime for clarity).
