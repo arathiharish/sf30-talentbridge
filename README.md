@@ -15,7 +15,9 @@ A 30-day hands-on Salesforce build log documenting configuration, data modeling,
 | Day | Focus Area | What I Built & Configured | Key Learning / Takeaway |
 | :--- | :--- | :--- | :--- |
 | **Day 1** | Org Setup & Client Accounts | • Created a fresh Salesforce Developer Edition org.<br>• Set user locale and time zone to `Asia/Kolkata` (avoiding the `Asia/Colombo` duplicate)• Created TalentBridge's first two client Accounts (**Nimbus Software** and **Orbit Fintech**) with phone numbers and websites• Checked **Setup > Storage Usage** (5 MB Data Storage / 20 MB File Storage). | Developer Edition orgs have strict storage limits (5 MB data, 20 MB file). A recruitment agency must carefully manage high-volume candidate records, resumes, and activity logs to avoid hitting capacity limits. |
-| **Day 2** | *Upcoming* | — | — |
+| **Day 2** | Custom Object & Fields (`Job_Opening__c`) | • Created the `Job_Opening__c` custom object with `Job Title` (Text) as Record Name and launched a custom **Job Openings** tab.<br>• Enabled Reports, Activities, and Search.<br>• Added `Client__c` (Lookup to Account), `Status__c` (Picklist: `Open` [default], `On Hold`, `Closed`), and `Min_Experience__c` (`Number(2,1)`).<br>• Created 3 sample roles (Salesforce Developer, QA Engineer, Java Lead), built the **Open Jobs** filtered list view, and verified related lists on **Nimbus Software**. | A Lookup relationship automatically adds a **Job Openings** related list onto the parent **Account** record, giving recruiters a single view of every active and closed role per client. |
+
+| **Day 3** | Junction Object & Roll-Up Summary (`Candidate__c`, `Application__c`) | • Created **Candidate** (`Candidate__c`) with `Email__c`, `Phone__c`, and `Total_Experience__c` (`Number(2,1)`).<br>• Built the **Application** (`Application__c`) junction object with `APP-{0000}` Auto Number, dual **Master-Detail** relationships to `Job_Opening__c` and `Candidate__c`, and `Stage__c` picklist (`Applied` default).<br>• Added an **Applicant Count** (`COUNT`) Roll-Up Summary field on **Job Opening**.<br>• Created Priya Sharma, Arjun Reddy, and Sneha Rao, submitted 3 applications, and verified **QA Engineer** shows `Applicant Count = 2`. | Modeling many-to-many relationships via a junction object with Master-Detail links enables declarative **Roll-Up Summary** fields on parent records, automatically aggregating child application counts without custom automation. |
 
 ---
 
@@ -30,12 +32,9 @@ A 30-day hands-on Salesforce build log documenting configuration, data modeling,
 
 ---
 
-
-
-- | Day | Focus Area | What I Built & Configured | Key Learning / Takeaway |
-| :--- | :--- | :--- | :--- |
-| **Day 2** | Custom Object & Fields (`Job_Opening__c`) | • Created the `Job_Opening__c` custom object with `Job Title` (Text) as Record Name and launched a custom **Job Openings** tab.• Enabled Reports, Activities, and Search.• Added `Client__c` (Lookup to Account), `Status__c` (Picklist: `Open` [default], `On Hold`, `Closed`), and `Min_Experience__c` (`Number(2,1)`).<br>• Created 3 sample roles (Salesforce Developer, QA Engineer, Java Lead), built the **Open Jobs** filtered list view, and verified related lists on **Nimbus Software**. | A Lookup relationship automatically adds a **Job Openings** related list onto the parent **Account** record, giving recruiters a single view of every active and closed role per client. |
-
 ### Day 2: Field Label vs. API Name
 - **Field Label:** The display text shown to end users on record pages, list views, and reports (can be renamed anytime for clarity).
 - **API Name:** The unique programmatic identifier (e.g., `Min_Experience__c`) referenced by Apex, Flows, validation rules, and integrations—kept stable so UI wording changes do not break backend logic.
+
+- ### Day 3: Why Account Cannot Have a Roll-Up Summary of Job Openings
+- **One-line reason:** Native Roll-Up Summary fields require a **Master-Detail** relationship, whereas `Job_Opening__c` is linked to `Account` via a **Lookup** relationship (`Client__c`).
