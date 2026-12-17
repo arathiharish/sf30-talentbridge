@@ -37,5 +37,6 @@ A 30-day hands-on Salesforce build log documenting configuration, data modeling,
 - 
 ### Day 3: Why Account Cannot Have a Roll-Up Summary of Job Openings
 - **One-line reason:** Native Roll-Up Summary fields require a **Master-Detail** relationship, whereas `Job_Opening__c` is linked to `Account` via a **Lookup** relationship (`Client__c`).
-- ### Day 4: Why `Job_Must_Be_Open` Uses `ISNEW()`
+- 
+### Day 4: Why `Job_Must_Be_Open` Uses `ISNEW()`
 - **Reason:** Without `ISNEW()`, the validation rule fires on both record creation and updates. Once a **Job Opening** is set to `Closed`, recruiters would be blocked from updating existing applications (e.g., changing `Stage__c` to `Hired` or `Rejected`).
